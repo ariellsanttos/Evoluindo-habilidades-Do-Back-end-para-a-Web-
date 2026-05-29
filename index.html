@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* Estilo das Setas */
+    .seta {
+        color: #ff69b4; /* Cor da seta (Rosa-HotPink) */
+        display: inline-block;
+        animation: movimentoSeta 1.5s infinite; /* Animação de movimento da seta (Rodando de forma lenra e infinita) */
+    }
+
+    /* Faz a Seta da direita se mover para o lado oposto */
+    .seta-invertida {
+        animation: movimentoSetaInverso 1.5s infinite;
+    }
+
+    /* Animação para a Sera da Esquerda */
+    @keyframes movimentoSeta {
+        0%, 100% { transform: translateX(0); opacity: 1; }
+        50% { transform: translateX(-10px); opacity: 0.5; }
+    }
+    
+    /* Animação para a Seta da Direita */
+    @keyframes movimentoSetaInverso {
+        0%, 100% { transform: translateX(0); opacity: 1; }
+        50% { transform: translateX(10px); opacity: 0.5; }
+    }
+
+    @keyframes brilhoVitamina {
+        0%  {
+            border-color: #ad1995;
+            box-shadow:  0 05pc #fd2ce1;
+            transform: scale(1);
+        }
+        100% {
+            border-color: #fff; /* Fica branca no auge do brilho */
+            box-shadow: 0 0 25px #cb1fff, inset 0 0 15px #a70808;
+            transform: scale(1.02); /* Leve aumento para dar efeito de pulsação */
+        }
+    }
+
+    .painel { 
+        background-color: #ffffff; /* Cor de fundo do painel */
+        
+        /* Criando o Quadrado */
+        width: 350px;
+        height: 350px;
+
+        /* Borda de Bolinhas (Estilo Pac-man) */
+        border: 10px dotted #00a5b1;
+        border-radius: 15px;
+
+        /* Centralização e Espaçamenrto */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 50px auto;
+        padding: 20px;
+
+        /* Animação de Brilho nas Bolinhas */
+        animation: brilhoVitamina 0.8s ease-in-out infinite alternate; 
+    }
+
+    body {
+        background-color: #575252;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    h1 {
+        color: #70138d;
+    }
+
+    .botao-game {
+        background-color: #ff69b4;      /* O mesmo rosa das setas */
+        color: #fff;                    /* Texto branco*/
+        border: 3px solid #fff;         /* Borda branca grossa estilo retrô */
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+        font-weight: bold;
+        padding: 12px 30px;
+        border-radius: 8px;
+        cursor: pointer;                /* Faz o ponteiro do mouse virar a "mãozinha" */
+        margin-top: 20px;           
+        letter-spacing: 2px;            /* Espaçamento entre as letras */
+        transition: all 0.3s ease;      /* Deixa o efeito do mouse suave */
+        box-shadow: 0 5px 0 #a70808;    /* Sombra para dar efeito de profundidade e parecer um botão em 3D real */
+    }
+
+    /* Efeito quando passa o mouse por cima (Hover) */
+    .botao-game:hover {
+        background-color: #00a5b1;      /* Muda para o azul da sua borda */
+        box-shadow: 0 5px 15px #00a5b1; /* Cria um brilho neon azul */
+        transform: translateY(-2px);    /* Da um leve pulinho para cima */
+    }
+
+    /* Efeito quando o botão é clicado (Active) */
+    .botao-game:active {
+        transform: translateY(3px);     /* Simula o botão sendo pressionado para baixo */
+        box-shadow: 0 2px 0 #a70808;   /* Reduz a sombra para parecer que o botão foi pressionado */
+    }
+</style>
+
+<body>
+    <div class="painel">
+        <h1 class="titulo-game">
+            <span class="seta">▶</span>
+            Meu Primeiro Projeto Front-end
+            <span class="seta seta-invertida">◀</span>
+        </h1>
+        <p>Evoluindo habilidades: Do Back-end para a Web!</p>
+        <button class="botao-game">START GAME</button>
+    </div>
+</body>
